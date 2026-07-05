@@ -45,6 +45,8 @@ Use this mapping unless repository-specific tooling says otherwise:
 
 Read `references/migration-checklist.md` when the repo has workspaces, CI, Docker, `.npmrc`, publishing config, or package-manager references outside `package.json`.
 
+Read `references/nextjs.md` when the repo has `next` in dependencies or devDependencies, `next.config.*`, `app/`, `pages/`, `.next/`, or scripts that invoke `next`.
+
 ## Guardrails
 
 - Preserve user changes and unrelated package versions.
