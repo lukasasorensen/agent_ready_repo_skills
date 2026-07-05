@@ -1,0 +1,4 @@
+interface:
+  display_name: "NPM to PNPM"
+  short_description: "Convert JS/TS repos from npm to pnpm"
+  default_prompt: "Use $npm-to-pnpm to convert this JavaScript or TypeScript repository from npm to pnpm."
