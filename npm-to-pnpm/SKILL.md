@@ -56,6 +56,16 @@ Use this mapping unless repository-specific tooling says otherwise:
 
 Read `references/migration-checklist.md` when the repo has workspaces, CI, Docker, `.npmrc`, publishing config, or package-manager references outside `package.json`.
 
+Read `references/angular.md` when the repo has `@angular/*`, `angular.json`, `.angular/`, `ng` scripts, or Angular CLI/Nx Angular targets.
+
+Read `references/react.md` when the repo has `react` or `react-dom` without Next.js-specific project files, Create React App, Vite React, React Router, Remix-independent React apps, or scripts that invoke React tooling.
+
+Read `references/vuejs.md` when the repo has `vue`, `@vue/*`, `vue.config.*`, `vite.config.*` with Vue plugins, Nuxt-independent Vue apps, or scripts that invoke Vue CLI/Vite Vue tooling.
+
+Read `references/svelte.md` when the repo has `svelte`, `@sveltejs/*`, `svelte.config.*`, SvelteKit, or scripts that invoke `svelte-kit`, `vite`, or Svelte tooling.
+
+Read `references/typescript.md` when the repo has `typescript`, `tsconfig*.json`, project references, declaration builds, `ts-node`, `tsx`, `tsc`, or TypeScript code generation scripts.
+
 Read `references/nextjs.md` when the repo has `next` in dependencies or devDependencies, `next.config.*`, `app/`, `pages/`, `.next/`, or scripts that invoke `next`.
 
 ## Guardrails
