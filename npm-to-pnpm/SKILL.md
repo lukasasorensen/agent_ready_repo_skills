@@ -1,15 +1,26 @@
 ---
 name: npm-to-pnpm
-description: Convert JavaScript or TypeScript repositories from npm to pnpm. Use when Codex needs to migrate package-manager files, lockfiles, scripts, CI, Dockerfiles, workspace configuration, Node version/packageManager metadata, install commands, npm-specific docs, or dependency workflows from npm/package-lock.json/npm workspaces to pnpm/pnpm-lock.yaml/pnpm-workspace.yaml.
+description: Convert JavaScript or TypeScript repositories from npm to pnpm. Use when an agent needs to migrate package-manager files, lockfiles, scripts, CI, Dockerfiles, workspace configuration, Node version/packageManager metadata, install commands, npm-specific docs, or dependency workflows from npm/package-lock.json/npm workspaces to pnpm/pnpm-lock.yaml/pnpm-workspace.yaml. Works in Codex, Claude Code, and other Agent Skills-compatible environments.
 ---
 
 # NPM to PNPM
+
+## Agent Compatibility
+
+Use this skill as a portable Agent Skill. Do not rely on Codex-only variables, Claude-only frontmatter, or agent-specific install paths.
+
+When invoking bundled resources, resolve paths from the directory that contains this `SKILL.md`. For local shell commands, either run them from the skill directory or pass an absolute path to the script:
+
+```bash
+python3 scripts/audit_npm_to_pnpm.py <repo>
+python3 /absolute/path/to/npm-to-pnpm/scripts/audit_npm_to_pnpm.py <repo>
+```
 
 ## Workflow
 
 1. Inspect the repository before editing:
    - Run `rg --files -g 'package.json' -g 'package-lock.json' -g 'npm-shrinkwrap.json' -g '.npmrc' -g 'pnpm-lock.yaml' -g 'pnpm-workspace.yaml' -g 'package.json'`.
-   - Run `python3 <this-skill>/scripts/audit_npm_to_pnpm.py <repo>` for a broader scan of package-manager references.
+   - Run `python3 scripts/audit_npm_to_pnpm.py <repo>` from this skill directory, or run the same script by absolute path, for a broader scan of package-manager references.
    - Read root `package.json`, existing workspace config, CI files, Dockerfiles, and docs that mention install commands.
 2. Decide the migration shape:
    - Single package: set `packageManager` to a pinned pnpm version and generate `pnpm-lock.yaml`.
