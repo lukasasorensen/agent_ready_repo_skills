@@ -21,6 +21,36 @@ Codex Skills: https://developers.openai.com/codex/skills
 
 Claude Skills: https://support.claude.com/en/articles/12512176-what-are-skills
 
+## Testing Skills Locally With Codex
+
+Keep each skill's source directory at the repository root, for example `./npm-to-pnpm/`.
+Use `setup-codex-skill.sh` to link a root skill into a Codex discovery location.
+
+For repo-local Codex testing:
+
+```bash
+./setup-codex-skill.sh npm-to-pnpm
+```
+
+This creates:
+
+```text
+.agents/skills/npm-to-pnpm -> ../../npm-to-pnpm
+```
+
+For user-global Codex testing across repositories:
+
+```bash
+./setup-codex-skill.sh npm-to-pnpm --scope global
+```
+
+The script verifies that `<skill-name>/SKILL.md` exists and that the `name:` in
+the skill frontmatter matches the directory name. Use `--dry-run` to preview
+changes and `--force` to replace an existing symlink or empty target directory.
+
+After linking, run `/skills` in Codex to confirm the skill is visible. Restart
+Codex if the new or updated skill is not detected automatically.
+
 ## What are RJLS Skills?
 
 RJLS Skills are a set of skills for building secure integrations with AI which include skills for creating robust systems for an AI forward business.
