@@ -1,13 +1,13 @@
 ---
 name: optimize-js-repo-for-ai
-description: Interactive guide for optimizing JavaScript and TypeScript npm or pnpm repositories for AI-assisted development. Use when an agent needs to analyze package manager, linter, formatter, and Husky status; ask the user guided multiple-choice setup questions; delegate missing linting to $add-js-linter; delegate missing formatting to $add-js-formatter; and add Husky pre-commit checks that enforce code standards before AI or human commits.
+description: Interactive guide for optimizing JavaScript and TypeScript npm or pnpm repositories for AI-assisted development. Use when an agent needs to analyze package manager, linter, formatter, and Husky status; ask the user guided multiple-choice setup questions; delegate missing linting to $add-js-linter; delegate missing formatting to $add-js-formatter; and add Husky pre-commit checks that enforce code standards before AI or human commits. Works in Codex, Claude Code, GitHub Copilot, and other Agent Skills-compatible environments.
 ---
 
 # Optimize JS Repo For AI
 
 ## Agent Compatibility
 
-Use this skill as a portable Agent Skill for JavaScript and TypeScript repositories only.
+Use this skill as a portable Agent Skill for JavaScript and TypeScript repositories only. Do not rely on Codex-only variables, Claude-only frontmatter, Copilot-only frontmatter, or agent-specific install paths.
 
 Resolve bundled resources from the directory containing this `SKILL.md`. Run the analyzer with:
 

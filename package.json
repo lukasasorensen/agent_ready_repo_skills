@@ -5,6 +5,7 @@
   "packageManager": "pnpm@11.11.0",
   "type": "module",
   "scripts": {
+    "setup:agent-skill": "node scripts/setup-agent-skill.ts",
     "setup:js-skills": "node scripts/setup-js-skills.ts",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },

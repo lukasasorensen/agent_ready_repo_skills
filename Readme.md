@@ -21,15 +21,15 @@ Codex Skills: https://developers.openai.com/codex/skills
 
 Claude Skills: https://support.claude.com/en/articles/12512176-what-are-skills
 
-## Testing Skills Locally With Codex
+## Testing Skills Locally
 
 Keep JavaScript skill source directories under `./js-skills/`, for example `./js-skills/npm-to-pnpm/`.
-Use `setup-codex-skill.sh` to link a JavaScript skill into a Codex discovery location.
+Use `scripts/setup-agent-skill.ts` to link a JavaScript skill into an agent discovery location.
 
 For repo-local Codex testing:
 
 ```bash
-./setup-codex-skill.sh npm-to-pnpm
+pnpm setup:agent-skill npm-to-pnpm --agent codex
 ```
 
 This creates:
@@ -38,18 +38,63 @@ This creates:
 .agents/skills/npm-to-pnpm -> ../../js-skills/npm-to-pnpm
 ```
 
-For user-global Codex testing across repositories:
+For repo-local Claude Code testing:
 
 ```bash
-./setup-codex-skill.sh npm-to-pnpm --scope global
+pnpm setup:agent-skill npm-to-pnpm --agent claude
 ```
 
-The script verifies that `js-skills/<skill-name>/SKILL.md` exists and that the `name:` in
-the skill frontmatter matches the directory name. Use `--dry-run` to preview
-changes and `--force` to replace an existing symlink or empty target directory.
+This creates:
 
-After linking, run `/skills` in Codex to confirm the skill is visible. Restart
-Codex if the new or updated skill is not detected automatically.
+```text
+.claude/skills/npm-to-pnpm -> ../../js-skills/npm-to-pnpm
+```
+
+For repo-local GitHub Copilot testing:
+
+```bash
+pnpm setup:agent-skill npm-to-pnpm --agent copilot
+```
+
+This creates:
+
+```text
+.github/skills/npm-to-pnpm -> ../../js-skills/npm-to-pnpm
+```
+
+For Copilot surfaces that use `.agents/skills`, pass:
+
+```bash
+pnpm setup:agent-skill npm-to-pnpm --agent copilot --surface agents
+```
+
+For user-global Codex or Claude Code testing across repositories:
+
+```bash
+pnpm setup:agent-skill npm-to-pnpm --agent codex --scope global
+pnpm setup:agent-skill npm-to-pnpm --agent claude --scope global
+```
+
+The script verifies that `js-skills/<skill-name>/SKILL.md` exists and that the `name:` in the skill frontmatter matches the directory name. Use `--dry-run` to preview changes and `--force` to replace an existing symlink or empty target directory.
+
+The legacy Codex helper remains available:
+
+```bash
+./setup-codex-skill.sh npm-to-pnpm
+```
+
+After linking, use the target agent's skill listing or reload command to confirm the skill is visible. Restart the agent if the new or updated skill is not detected automatically.
+
+## Validating Skills
+
+Run the repository checks before publishing or copying skills:
+
+```bash
+pnpm setup:js-skills
+pnpm test
+```
+
+Skills must keep portable `SKILL.md` frontmatter with only `name` and `description`. Agent-specific UI metadata belongs in optional agent metadata files such as `agents/openai.yaml`, not in `SKILL.md`.
 
 ## What are RJLS Skills?
 

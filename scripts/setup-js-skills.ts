@@ -9,6 +9,9 @@ export type ValidationResult = {
   skills: string[];
 };
 
+const ALLOWED_FRONTMATTER_KEYS = new Set(["description", "name"]);
+const AGENT_SPECIFIC_FRONTMATTER_KEYS = new Set(["allowed-tools", "argument-hint", "model", "tools"]);
+
 export function parseFrontmatter(text: string): Record<string, string> | null {
   const match = text.match(/^---\n([\s\S]*?)\n---/);
   if (!match) {
@@ -61,9 +64,13 @@ export function validateSkill(skillDir: string, result: ValidationResult): void 
   }
 
   const keys = Object.keys(frontmatter).sort();
-  const extraKeys = keys.filter((key) => !["description", "name"].includes(key));
+  const extraKeys = keys.filter((key) => !ALLOWED_FRONTMATTER_KEYS.has(key));
   if (extraKeys.length > 0) {
     result.errors.push(`${skillName}: unexpected frontmatter keys: ${extraKeys.join(", ")}`);
+  }
+  const agentSpecificKeys = keys.filter((key) => AGENT_SPECIFIC_FRONTMATTER_KEYS.has(key));
+  if (agentSpecificKeys.length > 0) {
+    result.errors.push(`${skillName}: remove agent-specific frontmatter keys for portability: ${agentSpecificKeys.join(", ")}`);
   }
   if (frontmatter.name !== skillName) {
     result.errors.push(`${skillName}: frontmatter name must match directory name`);

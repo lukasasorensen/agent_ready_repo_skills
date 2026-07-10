@@ -54,4 +54,23 @@ describe("setup-js-skills", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  test("rejects agent-specific frontmatter keys", () => {
+    const root = makeTempRepo();
+    try {
+      const skillDir = join(root, "js-skills", "demo-skill");
+      mkdirSync(skillDir, { recursive: true });
+      writeFileSync(
+        join(skillDir, "SKILL.md"),
+        "---\nname: demo-skill\ndescription: Use when testing.\nallowed-tools: Bash\n---\n",
+      );
+
+      expect(validateJsSkills(root).errors).toEqual([
+        "demo-skill: unexpected frontmatter keys: allowed-tools",
+        "demo-skill: remove agent-specific frontmatter keys for portability: allowed-tools",
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

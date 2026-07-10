@@ -1,9 +1,15 @@
 ---
 name: add-js-formatter
-description: Add or repair formatting for JavaScript and TypeScript npm or pnpm repositories. Use when an agent needs to install Prettier, configure formatter scripts, detect existing JS/TS formatter setup, optionally use ESLint as the formatter path, or support $optimize-js-repo-for-ai after it finds no formatter in a JS repo.
+description: Add or repair formatting for JavaScript and TypeScript npm or pnpm repositories. Use when an agent needs to install Prettier, configure formatter scripts, detect existing JS/TS formatter setup, optionally use ESLint as the formatter path, or support $optimize-js-repo-for-ai after it finds no formatter in a JS repo. Works in Codex, Claude Code, GitHub Copilot, and other Agent Skills-compatible environments.
 ---
 
 # Add JS Formatter
+
+## Agent Compatibility
+
+Use this skill as a portable Agent Skill. Do not rely on Codex-only variables, Claude-only frontmatter, Copilot-only frontmatter, or agent-specific install paths.
+
+When invoking bundled resources from another skill, resolve paths from the directory that contains that skill's `SKILL.md`.
 
 ## Scope
 

@@ -1,13 +1,13 @@
 ---
 name: npm-to-pnpm
-description: Convert JavaScript or TypeScript repositories from npm to pnpm. Use when an agent needs to migrate package-manager files, lockfiles, scripts, CI, Dockerfiles, workspace configuration, Node version/packageManager metadata, install commands, npm-specific docs, or dependency workflows from npm/package-lock.json/npm workspaces to pnpm/pnpm-lock.yaml/pnpm-workspace.yaml. Works in Codex, Claude Code, and other Agent Skills-compatible environments.
+description: Convert JavaScript or TypeScript repositories from npm to pnpm. Use when an agent needs to migrate package-manager files, lockfiles, scripts, CI, Dockerfiles, workspace configuration, Node version/packageManager metadata, install commands, npm-specific docs, or dependency workflows from npm/package-lock.json/npm workspaces to pnpm/pnpm-lock.yaml/pnpm-workspace.yaml. Works in Codex, Claude Code, GitHub Copilot, and other Agent Skills-compatible environments.
 ---
 
 # NPM to PNPM
 
 ## Agent Compatibility
 
-Use this skill as a portable Agent Skill. Do not rely on Codex-only variables, Claude-only frontmatter, or agent-specific install paths.
+Use this skill as a portable Agent Skill. Do not rely on Codex-only variables, Claude-only frontmatter, Copilot-only frontmatter, or agent-specific install paths.
 
 When invoking bundled resources, resolve paths from the directory that contains this `SKILL.md`. For local shell commands, either run them from the skill directory or pass an absolute path to the script:
 
