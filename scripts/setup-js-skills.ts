@@ -1,17 +1,15 @@
 #!/usr/bin/env node
 import { chmodSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
-type ValidationResult = {
+export type ValidationResult = {
   errors: string[];
   warnings: string[];
   skills: string[];
 };
 
-const ROOT = process.cwd();
-const JS_SKILLS_DIR = join(ROOT, "js-skills");
-
-function parseFrontmatter(text: string): Record<string, string> | null {
+export function parseFrontmatter(text: string): Record<string, string> | null {
   const match = text.match(/^---\n([\s\S]*?)\n---/);
   if (!match) {
     return null;
@@ -30,7 +28,7 @@ function parseFrontmatter(text: string): Record<string, string> | null {
   return values;
 }
 
-function walkFiles(dir: string): string[] {
+export function walkFiles(dir: string): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
@@ -43,7 +41,7 @@ function walkFiles(dir: string): string[] {
   return files;
 }
 
-function validateSkill(skillDir: string, result: ValidationResult): void {
+export function validateSkill(skillDir: string, result: ValidationResult): void {
   const skillName = basename(skillDir);
   const skillMd = join(skillDir, "SKILL.md");
   const openaiYaml = join(skillDir, "agents", "openai.yaml");
@@ -93,22 +91,29 @@ function validateSkill(skillDir: string, result: ValidationResult): void {
   }
 }
 
-function main(): number {
+export function validateJsSkills(root = process.cwd()): ValidationResult {
   const result: ValidationResult = { errors: [], warnings: [], skills: [] };
+  const jsSkillsDir = join(root, "js-skills");
 
-  if (!existsSync(JS_SKILLS_DIR) || !statSync(JS_SKILLS_DIR).isDirectory()) {
-    console.error("Missing js-skills directory.");
-    return 1;
+  if (!existsSync(jsSkillsDir) || !statSync(jsSkillsDir).isDirectory()) {
+    result.errors.push("Missing js-skills directory.");
+    return result;
   }
 
-  const skillDirs = readdirSync(JS_SKILLS_DIR)
-    .map((name) => join(JS_SKILLS_DIR, name))
+  const skillDirs = readdirSync(jsSkillsDir)
+    .map((name) => join(jsSkillsDir, name))
     .filter((path) => statSync(path).isDirectory())
     .sort();
 
   for (const skillDir of skillDirs) {
     validateSkill(skillDir, result);
   }
+
+  return result;
+}
+
+export function main(root = process.cwd()): number {
+  const result = validateJsSkills(root);
 
   for (const warning of result.warnings) {
     console.warn(`Warning: ${warning}`);
@@ -125,4 +130,6 @@ function main(): number {
   return 0;
 }
 
-process.exitCode = main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  process.exitCode = main();
+}

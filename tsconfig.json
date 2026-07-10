@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["jest", "node"]
+  },
+  "include": ["__tests__/**/*.ts", "scripts/**/*.ts", "js-skills/**/scripts/**/*.ts"]
+}

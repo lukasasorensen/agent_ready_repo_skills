@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, relative, resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-type PackageJson = {
+export type PackageJson = {
   packageManager?: string;
   scripts?: Record<string, string>;
   dependencies?: Record<string, string>;
@@ -11,24 +12,24 @@ type PackageJson = {
   __error__?: string;
 };
 
-type PackageManagerReport = {
+export type PackageManagerReport = {
   detected: string;
   supported: boolean;
   signals: Record<string, string[]>;
 };
 
-type ToolReport = {
+export type ToolReport = {
   detected: boolean;
   tools: string[];
   evidence: string[];
 };
 
-type LinterReport = ToolReport & {
+export type LinterReport = ToolReport & {
   has_lint_script: boolean;
   lint_script: string | null;
 };
 
-type AnalysisReport = {
+export type AnalysisReport = {
   repo: string;
   has_package_json: boolean;
   package_json_error: string | null;
@@ -84,7 +85,7 @@ const PACKAGE_MANAGER_FILES: Record<string, string[]> = {
   bun: ["bun.lock", "bun.lockb"],
 };
 
-function loadPackageJson(path: string): PackageJson {
+export function loadPackageJson(path: string): PackageJson {
   try {
     return JSON.parse(readFileSync(path, "utf8")) as PackageJson;
   } catch (error) {
@@ -92,12 +93,12 @@ function loadPackageJson(path: string): PackageJson {
   }
 }
 
-function rel(path: string, root: string): string {
+export function rel(path: string, root: string): string {
   const result = relative(root, path);
   return result.length > 0 ? result.split("\\").join("/") : ".";
 }
 
-function findFiles(root: string, names: string[]): string[] {
+export function findFiles(root: string, names: string[]): string[] {
   const found: string[] = [];
   const ignoredDirs = new Set(["node_modules", ".git", "dist", "build", ".next", "coverage"]);
 
@@ -120,11 +121,11 @@ function findFiles(root: string, names: string[]): string[] {
   return found.sort();
 }
 
-function sortedUnique(items: string[]): string[] {
+export function sortedUnique(items: string[]): string[] {
   return [...new Set(items)].sort();
 }
 
-function dependencies(packageJson: PackageJson): Record<string, string> {
+export function dependencies(packageJson: PackageJson): Record<string, string> {
   return {
     ...(packageJson.dependencies ?? {}),
     ...(packageJson.devDependencies ?? {}),
@@ -132,7 +133,7 @@ function dependencies(packageJson: PackageJson): Record<string, string> {
   };
 }
 
-function detectPackageManager(root: string, packageJson: PackageJson): PackageManagerReport {
+export function detectPackageManager(root: string, packageJson: PackageJson): PackageManagerReport {
   const signals: Record<string, string[]> = {};
   for (const manager of Object.keys(PACKAGE_MANAGER_FILES)) {
     signals[manager] = [];
@@ -173,7 +174,7 @@ function detectPackageManager(root: string, packageJson: PackageJson): PackageMa
   };
 }
 
-function detectLinter(root: string, packageJson: PackageJson): LinterReport {
+export function detectLinter(root: string, packageJson: PackageJson): LinterReport {
   const scripts = packageJson.scripts ?? {};
   const deps = dependencies(packageJson);
   const configs = findFiles(root, LINTER_CONFIGS);
@@ -215,7 +216,7 @@ function detectLinter(root: string, packageJson: PackageJson): LinterReport {
   };
 }
 
-function detectFormatter(root: string, packageJson: PackageJson): ToolReport {
+export function detectFormatter(root: string, packageJson: PackageJson): ToolReport {
   const scripts = packageJson.scripts ?? {};
   const deps = dependencies(packageJson);
   const configs = findFiles(root, FORMATTER_CONFIGS);
@@ -258,7 +259,7 @@ function detectFormatter(root: string, packageJson: PackageJson): ToolReport {
   };
 }
 
-function analyze(repo: string): AnalysisReport {
+export function analyze(repo: string): AnalysisReport {
   const root = resolve(repo);
   const packagePath = join(root, "package.json");
   const packageJson = existsSync(packagePath) ? loadPackageJson(packagePath) : {};
@@ -289,7 +290,7 @@ function analyze(repo: string): AnalysisReport {
   };
 }
 
-function printReport(data: AnalysisReport): void {
+export function printReport(data: AnalysisReport): void {
   const pm = data.package_manager;
   console.log("# JS Repo Optimization Analysis");
   console.log();
@@ -342,8 +343,8 @@ function printReport(data: AnalysisReport): void {
   console.log("```");
 }
 
-function main(): number {
-  const repo = process.argv[2];
+export function main(argv = process.argv): number {
+  const repo = argv[2];
   if (!repo) {
     console.error("Usage: node scripts/analyze_js_repo.ts <repo>");
     return 1;
@@ -359,4 +360,6 @@ function main(): number {
   return 0;
 }
 
-process.exitCode = main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  process.exitCode = main();
+}
