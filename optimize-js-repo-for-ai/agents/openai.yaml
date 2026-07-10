@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize JS Repo for AI"
+  short_description: "Guide JS repo guardrail setup"
+  default_prompt: "Use $optimize-js-repo-for-ai to analyze this JavaScript or TypeScript repository and guide me through adding linting, formatting, and Husky checks."

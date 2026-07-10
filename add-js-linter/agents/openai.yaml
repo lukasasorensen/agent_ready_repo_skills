@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add JS Linter"
+  short_description: "Add linting to JS and TS repos"
+  default_prompt: "Use $add-js-linter to add or repair linting in this JavaScript or TypeScript repository."
