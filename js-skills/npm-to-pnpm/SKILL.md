@@ -12,15 +12,15 @@ Use this skill as a portable Agent Skill. Do not rely on Codex-only variables, C
 When invoking bundled resources, resolve paths from the directory that contains this `SKILL.md`. For local shell commands, either run them from the skill directory or pass an absolute path to the script:
 
 ```bash
-python3 scripts/audit_npm_to_pnpm.py <repo>
-python3 /absolute/path/to/npm-to-pnpm/scripts/audit_npm_to_pnpm.py <repo>
+node scripts/audit_npm_to_pnpm.ts <repo>
+node /absolute/path/to/js-skills/npm-to-pnpm/scripts/audit_npm_to_pnpm.ts <repo>
 ```
 
 ## Workflow
 
 1. Inspect the repository before editing:
    - Run `rg --files -g 'package.json' -g 'package-lock.json' -g 'npm-shrinkwrap.json' -g '.npmrc' -g 'pnpm-lock.yaml' -g 'pnpm-workspace.yaml' -g 'package.json'`.
-   - Run `python3 scripts/audit_npm_to_pnpm.py <repo>` from this skill directory, or run the same script by absolute path, for a broader scan of package-manager references.
+   - Run `node scripts/audit_npm_to_pnpm.ts <repo>` from this skill directory, or run the same script by absolute path, for a broader scan of package-manager references.
    - Read root `package.json`, existing workspace config, CI files, Dockerfiles, and docs that mention install commands.
 2. Decide the migration shape:
    - Single package: set `packageManager` to a pinned pnpm version and generate `pnpm-lock.yaml`.

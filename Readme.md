@@ -8,7 +8,7 @@
 
 - Skills can also contain scripts, references, and assets
 
-  - scripts: runnable script that ai can execute (normally python or bash)
+  - scripts: runnable script that ai can execute (this repo uses TypeScript for JavaScript skills)
   - references: optional documentation ai can choose to use (RAG like)
   - assets: place for assets for scripts, templates, etc
 
@@ -23,8 +23,8 @@ Claude Skills: https://support.claude.com/en/articles/12512176-what-are-skills
 
 ## Testing Skills Locally With Codex
 
-Keep each skill's source directory at the repository root, for example `./npm-to-pnpm/`.
-Use `setup-codex-skill.sh` to link a root skill into a Codex discovery location.
+Keep JavaScript skill source directories under `./js-skills/`, for example `./js-skills/npm-to-pnpm/`.
+Use `setup-codex-skill.sh` to link a JavaScript skill into a Codex discovery location.
 
 For repo-local Codex testing:
 
@@ -35,7 +35,7 @@ For repo-local Codex testing:
 This creates:
 
 ```text
-.agents/skills/npm-to-pnpm -> ../../npm-to-pnpm
+.agents/skills/npm-to-pnpm -> ../../js-skills/npm-to-pnpm
 ```
 
 For user-global Codex testing across repositories:
@@ -44,7 +44,7 @@ For user-global Codex testing across repositories:
 ./setup-codex-skill.sh npm-to-pnpm --scope global
 ```
 
-The script verifies that `<skill-name>/SKILL.md` exists and that the `name:` in
+The script verifies that `js-skills/<skill-name>/SKILL.md` exists and that the `name:` in
 the skill frontmatter matches the directory name. Use `--dry-run` to preview
 changes and `--force` to replace an existing symlink or empty target directory.
 
@@ -58,6 +58,5 @@ RJLS Skills are a set of skills for building secure integrations with AI which i
 ### npm to pnpm
 
 - `$npm-to-pnpm` skill instructs coding agents on how to migrate a `npm` based repository to the much more secure `pnpm`
-  - includes reporting py script that greps repo for use of npm and detects repository frameworks / setup
-  - includes validation py script to validate changes
+  - includes reporting TypeScript script that greps repo for use of npm and detects repository frameworks / setup
   - includes specific references for specific framework instructions (React/NextJS)

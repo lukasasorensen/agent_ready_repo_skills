@@ -18,7 +18,7 @@ node scripts/analyze_js_repo.ts <repo>
 or:
 
 ```bash
-node /absolute/path/to/optimize-js-repo-for-ai/scripts/analyze_js_repo.ts <repo>
+node /absolute/path/to/js-skills/optimize-js-repo-for-ai/scripts/analyze_js_repo.ts <repo>
 ```
 
 ## Workflow

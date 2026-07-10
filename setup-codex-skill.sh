@@ -6,7 +6,7 @@ usage() {
 Usage:
   ./setup-codex-skill.sh <skill-name> [--scope repo|global] [--force] [--dry-run]
 
-Creates a Codex discovery symlink for a skill in this repository.
+Creates a Codex discovery symlink for a JavaScript skill in this repository.
 
 Defaults:
   --scope repo    Link to .agents/skills/<skill-name>
@@ -92,7 +92,7 @@ case "$scope" in
 esac
 
 root="$(repo_root)"
-skill_dir="$root/$skill_name"
+skill_dir="$root/js-skills/$skill_name"
 skill_file="$skill_dir/SKILL.md"
 
 if [[ ! -d "$skill_dir" ]]; then
@@ -126,7 +126,7 @@ fi
 if [[ "$scope" == "repo" ]]; then
   link_parent="$root/.agents/skills"
   link_target="$link_parent/$skill_name"
-  relative_source="../../$skill_name"
+  relative_source="../../js-skills/$skill_name"
 else
   link_parent="$HOME/.agents/skills"
   link_target="$link_parent/$skill_name"

@@ -4,18 +4,18 @@ This skill helps agents convert JavaScript and TypeScript repositories from npm 
 
 ## Files
 
-- `npm-to-pnpm/SKILL.md`: The main instructions agents read when the skill is invoked.
-- `npm-to-pnpm/references/migration-checklist.md`: Extra details for migrations with workspaces, CI, Docker, `.npmrc`, or other package-manager touchpoints.
-- `npm-to-pnpm/references/nextjs.md`: Extra details for Next.js repositories.
-- `npm-to-pnpm/scripts/audit_npm_to_pnpm.py`: A helper script that scans a repo and prints npm-to-pnpm migration clues.
-- `npm-to-pnpm/agents/openai.yaml`: Codex UI metadata for the skill list and default prompt.
+- `js-skills/npm-to-pnpm/SKILL.md`: The main instructions agents read when the skill is invoked.
+- `js-skills/npm-to-pnpm/references/migration-checklist.md`: Extra details for migrations with workspaces, CI, Docker, `.npmrc`, or other package-manager touchpoints.
+- `js-skills/npm-to-pnpm/references/nextjs.md`: Extra details for Next.js repositories.
+- `js-skills/npm-to-pnpm/scripts/audit_npm_to_pnpm.ts`: A helper script that scans a repo and prints npm-to-pnpm migration clues.
+- `js-skills/npm-to-pnpm/agents/openai.yaml`: Codex UI metadata for the skill list and default prompt.
 
 ## How To Use The Audit Script
 
 Run it against a repository root:
 
 ```bash
-python3 npm-to-pnpm/scripts/audit_npm_to_pnpm.py /path/to/repo
+node js-skills/npm-to-pnpm/scripts/audit_npm_to_pnpm.ts /path/to/repo
 ```
 
 The script reports:
@@ -41,7 +41,7 @@ The script does not edit files. It is intentionally an audit tool so agents can 
 Validate the skill structure with the Codex skill creator validator when its dependencies are available:
 
 ```bash
-python3 /home/lukas/.codex/skills/.system/skill-creator/scripts/quick_validate.py npm-to-pnpm
+python3 /home/lukas/.codex/skills/.system/skill-creator/scripts/quick_validate.py js-skills/npm-to-pnpm
 ```
 
 That validator requires `PyYAML` in the Python environment.

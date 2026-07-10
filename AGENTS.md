@@ -4,17 +4,17 @@ This repository stores reusable Agent Skills. When asked to create or update a s
 
 ## Skill Location
 
-Use `~/code/rjls_skills/<skill-name>/` as the canonical source location for each skill. In this workspace, that means creating or editing `./<skill-name>/`.
+Use `~/code/rjls_skills/js-skills/<skill-name>/` as the canonical source location for JavaScript and TypeScript repository skills. In this workspace, that means creating or editing `./js-skills/<skill-name>/`.
 
 Do not create new skills directly under `.agents/skills`, `.claude/skills`, or `.github/skills` as the primary implementation. Those locations are agent discovery/install locations, not the source layout for this repository.
 
 For local testing only, symlink the repository skill into the discovery folder for the agent being tested:
 
-- Codex: symlink `./<skill-name>` to `.agents/skills/<skill-name>`.
-- Claude Code: symlink `./<skill-name>` to `.claude/skills/<skill-name>`.
-- GitHub Copilot: symlink `./<skill-name>` to `.agents/skills/<skill-name>` or `.github/skills/<skill-name>` depending on the surface being tested.
+- Codex: symlink `./js-skills/<skill-name>` to `.agents/skills/<skill-name>`.
+- Claude Code: symlink `./js-skills/<skill-name>` to `.claude/skills/<skill-name>`.
+- GitHub Copilot: symlink `./js-skills/<skill-name>` to `.agents/skills/<skill-name>` or `.github/skills/<skill-name>` depending on the surface being tested.
 
-Prefer relative symlinks and keep the root skill directory as the only maintained source of truth. If symlinks are not appropriate for the target platform, copy the directory only for testing or installation, and update the root skill directory first.
+Prefer relative symlinks and keep the source skill directory as the only maintained source of truth. If symlinks are not appropriate for the target platform, copy the directory only for testing or installation, and update the source skill directory first.
 
 ## Skill Shape
 
@@ -109,7 +109,7 @@ If `agents/openai.yaml` is present, keep it consistent with `SKILL.md`. Include 
 
 Before finishing a skill change:
 
-1. Verify the root skill directory contains `SKILL.md`.
+1. Verify the source skill directory contains `SKILL.md`.
 2. Check frontmatter has valid YAML and includes `name` and `description`.
 3. Confirm the directory name matches the skill name.
 4. Run or inspect any scripts touched by the change.
