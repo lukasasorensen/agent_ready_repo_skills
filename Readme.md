@@ -1,6 +1,6 @@
 # RJLS Skills
 
-## What are Agent Skills?
+## What are Agent Ready Skills?
 
 - Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows.
 
@@ -95,10 +95,6 @@ pnpm test
 ```
 
 Skills must keep portable `SKILL.md` frontmatter with only `name` and `description`. Agent-specific UI metadata belongs in optional agent metadata files such as `agents/openai.yaml`, not in `SKILL.md`.
-
-## What are RJLS Skills?
-
-RJLS Skills are a set of skills for building secure integrations with AI which include skills for creating robust systems for an AI forward business.
 
 ### npm to pnpm
 
